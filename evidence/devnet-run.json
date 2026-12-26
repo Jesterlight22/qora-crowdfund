@@ -1,0 +1,193 @@
+{
+  "program_id": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP",
+  "rpc": "https://api.devnet.solana.com",
+  "cluster": "devnet",
+  "ran_at": "2026-12-26T04:44:27.948Z",
+  "actors": {
+    "creator": "tvjbDMsEAL773uNM84sLXj5YMUwSsBLtNHGuqH9FhtM",
+    "alice": "2hA2ekSiF1z9iYbnjGmRSSp1nDDQs6pLyqnjBPUE9DHi",
+    "bob": "FKHpyV4J7SJtxLEHfMxs2jsz6qvdS913Gbrh74GHroTN"
+  },
+  "transactions": [
+    {
+      "label": "A.create_campaign",
+      "signature": "49PLvXMjcGNaKctsRhoJGoK4J5ikD7K7wXhT6m2iXxe1LGj1r3GmUhkz6o8JyAgpFDffQFgsWHisDmoqk4g9vWRc",
+      "explorer": "https://explorer.solana.com/tx/49PLvXMjcGNaKctsRhoJGoK4J5ikD7K7wXhT6m2iXxe1LGj1r3GmUhkz6o8JyAgpFDffQFgsWHisDmoqk4g9vWRc?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "A.contribute alice 0.02 SOL",
+      "signature": "3rkpN4gG5my9uzUQmrVg8PxR72N7pTpAKifchLuySt2oiz2peDKoN8zysVWkmHZxYnuSvryWDo1hbhn6atKNcgQF",
+      "explorer": "https://explorer.solana.com/tx/3rkpN4gG5my9uzUQmrVg8PxR72N7pTpAKifchLuySt2oiz2peDKoN8zysVWkmHZxYnuSvryWDo1hbhn6atKNcgQF?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "A.contribute bob 0.005 SOL",
+      "signature": "2emudc6cLbtzWu4miPJJmXKyxVmBDLt1KK17kw6aKCKJJZUooj8cg9nnqGDXpiRPpt8VS6e9yn7eJnzLiafPv79t",
+      "explorer": "https://explorer.solana.com/tx/2emudc6cLbtzWu4miPJJmXKyxVmBDLt1KK17kw6aKCKJJZUooj8cg9nnqGDXpiRPpt8VS6e9yn7eJnzLiafPv79t?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "A.top_up alice 0.005 SOL",
+      "signature": "2GUMam1eLXDNuBynJTTCPzpTZgAE9sCDSvbq6iMikuLFLEgioejXq7ZQGfGC4wuTPBLRQuKgG5cLK4JtejJZsL4w",
+      "explorer": "https://explorer.solana.com/tx/2GUMam1eLXDNuBynJTTCPzpTZgAE9sCDSvbq6iMikuLFLEgioejXq7ZQGfGC4wuTPBLRQuKgG5cLK4JtejJZsL4w?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "A.refund bob before deadline (rejected)",
+      "signature": "2pKfyHRc63JTqb2MchxUL8W33LUJfgwhcgLsbot4CWV49bN6aPpgqGQfKoct97L7ujD4yPRrQFDfk3fcQXhKYtNY",
+      "explorer": "https://explorer.solana.com/tx/2pKfyHRc63JTqb2MchxUL8W33LUJfgwhcgLsbot4CWV49bN6aPpgqGQfKoct97L7ujD4yPRrQFDfk3fcQXhKYtNY?cluster=devnet",
+      "status": "rejected",
+      "error": "{\"InstructionError\":[0,{\"Custom\":1034}]}",
+      "logs": [
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP invoke [1]",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP consumed 15693 of 200000 compute units",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP failed: custom program error: 0x40a"
+      ]
+    },
+    {
+      "label": "A.claim_funds creator",
+      "signature": "3gcGHUeA9LViNrVczRtRB1oxhvpHxDmUsrfeYH4ZYAMbw74tdyEgtJGbiucygt26QpooDu3fJcubdUgdD4vGLaxk",
+      "explorer": "https://explorer.solana.com/tx/3gcGHUeA9LViNrVczRtRB1oxhvpHxDmUsrfeYH4ZYAMbw74tdyEgtJGbiucygt26QpooDu3fJcubdUgdD4vGLaxk?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "B.create_campaign short deadline",
+      "signature": "4YZZvmvNqK1xKRqVjMUxkBgNxEB9kvPRSwocqgzoiomKS2FmDqNJ8GTHEZueSuDeF5K4Lpq4dFkh75ktYBvNbysG",
+      "explorer": "https://explorer.solana.com/tx/4YZZvmvNqK1xKRqVjMUxkBgNxEB9kvPRSwocqgzoiomKS2FmDqNJ8GTHEZueSuDeF5K4Lpq4dFkh75ktYBvNbysG?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "B.contribute alice 0.01 SOL",
+      "signature": "4vGR431UyT3eayrSVivH5E7ZvLHJSTg6FfmbxQSPNJYw2npAL88QwMmhynGxPtwTwpKHEP6JT5v8BC4JK7VtcTSH",
+      "explorer": "https://explorer.solana.com/tx/4vGR431UyT3eayrSVivH5E7ZvLHJSTg6FfmbxQSPNJYw2npAL88QwMmhynGxPtwTwpKHEP6JT5v8BC4JK7VtcTSH?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "B.claim_funds goal not met (rejected)",
+      "signature": "63je4G6F6oBoPrpAe3XeDLcyXdBxVn7oAPwHfDUJFnDmjHtozJ1oxVFDFsZAeMUpmC4b4B9fp6NFc7kwUXoT6Aex",
+      "explorer": "https://explorer.solana.com/tx/63je4G6F6oBoPrpAe3XeDLcyXdBxVn7oAPwHfDUJFnDmjHtozJ1oxVFDFsZAeMUpmC4b4B9fp6NFc7kwUXoT6Aex?cluster=devnet",
+      "status": "rejected",
+      "error": "{\"InstructionError\":[0,{\"Custom\":1032}]}",
+      "logs": [
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP invoke [1]",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP consumed 3531 of 200000 compute units",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP failed: custom program error: 0x408"
+      ]
+    },
+    {
+      "label": "B.refund alice",
+      "signature": "K5qs4AnX1fpfK1AT15Ye55QtGj972SGwaxTD55i3w4nrX6GAb2oDUAcrv4LvcVX8ZeNufi6rFoQLmXBReipytwA",
+      "explorer": "https://explorer.solana.com/tx/K5qs4AnX1fpfK1AT15Ye55QtGj972SGwaxTD55i3w4nrX6GAb2oDUAcrv4LvcVX8ZeNufi6rFoQLmXBReipytwA?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "B.refund alice twice (rejected)",
+      "signature": "a8nk8mHoDQvjNRzysKbhaw38mCoMd9EAesH4UeJHJMoChRCLbSczCPsJJEGzt4pzNQBjzNG2ecFqPsaXDSpKE4X",
+      "explorer": "https://explorer.solana.com/tx/a8nk8mHoDQvjNRzysKbhaw38mCoMd9EAesH4UeJHJMoChRCLbSczCPsJJEGzt4pzNQBjzNG2ecFqPsaXDSpKE4X?cluster=devnet",
+      "status": "rejected",
+      "error": "{\"InstructionError\":[0,{\"Custom\":1035}]}",
+      "logs": [
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP invoke [1]",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP consumed 6698 of 200000 compute units",
+        "Program GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP failed: custom program error: 0x40b"
+      ]
+    },
+    {
+      "label": "C.create_campaign",
+      "signature": "na2UqWdEqNMFVoEMbGEtBaZD28Cfro5VxoAHZCJv5sXNwSPz5V5nzhcnGbRYHfNAkja4ebpKzPdJtoQAodTeYtu",
+      "explorer": "https://explorer.solana.com/tx/na2UqWdEqNMFVoEMbGEtBaZD28Cfro5VxoAHZCJv5sXNwSPz5V5nzhcnGbRYHfNAkja4ebpKzPdJtoQAodTeYtu?cluster=devnet",
+      "status": "success"
+    },
+    {
+      "label": "C.cancel_campaign",
+      "signature": "3UvNbqKdk7TJmtZnTLhhXo9A4E2zfiwWWNcq82oxTaVZCNzaiQRR8B6XzNn6VHpQbbbYmyJeCzTEcuu3tQz8wZpa",
+      "explorer": "https://explorer.solana.com/tx/3UvNbqKdk7TJmtZnTLhhXo9A4E2zfiwWWNcq82oxTaVZCNzaiQRR8B6XzNn6VHpQbbbYmyJeCzTEcuu3tQz8wZpa?cluster=devnet",
+      "status": "success"
+    }
+  ],
+  "state": {
+    "campaignA": "AwaYnG3Ks3XiyJ9mESHbrHd6T6X5YFPvDSAwDvj8kcEk",
+    "contributionAliceA": "E3UqEFRAce8HoRdcWpn3Hq3Ph9jyhs8gfkAtZ5d8CKHF",
+    "campaignA_beforeClaim": {
+      "creator": "tvjbDMsEAL773uNM84sLXj5YMUwSsBLtNHGuqH9FhtM",
+      "campaign_id": "1798260236",
+      "goal_lamports": "30000000",
+      "deadline_slot": "537289860",
+      "total_raised": "30000000",
+      "contributor_count": "2",
+      "status": "Open",
+      "bump": 253,
+      "lamports": 30540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    },
+    "campaignA_afterClaim": {
+      "creator": "tvjbDMsEAL773uNM84sLXj5YMUwSsBLtNHGuqH9FhtM",
+      "campaign_id": "1798260236",
+      "goal_lamports": "30000000",
+      "deadline_slot": "537289860",
+      "total_raised": "30000000",
+      "contributor_count": "2",
+      "status": "Claimed",
+      "bump": 253,
+      "lamports": 540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    },
+    "contributionAliceA_after": {
+      "campaign": "AwaYnG3Ks3XiyJ9mESHbrHd6T6X5YFPvDSAwDvj8kcEk",
+      "contributor": "2hA2ekSiF1z9iYbnjGmRSSp1nDDQs6pLyqnjBPUE9DHi",
+      "amount": "25000000",
+      "refunded": false,
+      "bump": 250,
+      "lamports": 540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    },
+    "campaignB": "3FRfpAuwwXQJJBK7ayVYBH3x7MbfaqQYnsFnVvvc6zVg",
+    "contributionAliceB": "HgdWf81vvmnic569hXULJQWXm1tAJYVZVyfsXJVL7vzM",
+    "campaignB_afterRefund": {
+      "creator": "tvjbDMsEAL773uNM84sLXj5YMUwSsBLtNHGuqH9FhtM",
+      "campaign_id": "1798260237",
+      "goal_lamports": "100000000",
+      "deadline_slot": "537189938",
+      "total_raised": "0",
+      "contributor_count": "1",
+      "status": "Open",
+      "bump": 255,
+      "lamports": 540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    },
+    "contributionAliceB_after": {
+      "campaign": "3FRfpAuwwXQJJBK7ayVYBH3x7MbfaqQYnsFnVvvc6zVg",
+      "contributor": "2hA2ekSiF1z9iYbnjGmRSSp1nDDQs6pLyqnjBPUE9DHi",
+      "amount": "10000000",
+      "refunded": true,
+      "bump": 255,
+      "lamports": 540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    },
+    "campaignC": "7y2c3YPZfTe4gPUikinUpjrK7Qhji2vV2xcXNruceWQm",
+    "campaignC_afterCancel": {
+      "creator": "tvjbDMsEAL773uNM84sLXj5YMUwSsBLtNHGuqH9FhtM",
+      "campaign_id": "1798260238",
+      "goal_lamports": "50000000",
+      "deadline_slot": "537289972",
+      "total_raised": "0",
+      "contributor_count": "0",
+      "status": "Cancelled",
+      "bump": 255,
+      "lamports": 540750,
+      "owner": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP"
+    }
+  },
+  "deployment": {
+    "program_id": "GyvW6YsFpoWukpXTSzeHp9q4LE3oJ87KSabMBQ5kN4DP",
+    "program_data": "2ifDDNbth8xHYHRi4BmbnWWnznpkpfBxnJoZkVobYe3r",
+    "upgrade_authority": "8jdstExzggTFqmjso7Cg1cCq8NckUE7DP8P7AkTtkaEw",
+    "deploy_signature": "9BP3rXkrVDHiE981Qs54M3P3rY6fP9ijK4DWv1gqfij4LGDJ2CZV7j9iw3Yv6BgyS8QBWa9hgrZ2XRHM266sfKM",
+    "deploy_explorer": "https://explorer.solana.com/tx/9BP3rXkrVDHiE981Qs54M3P3rY6fP9ijK4DWv1gqfij4LGDJ2CZV7j9iw3Yv6BgyS8QBWa9hgrZ2XRHM266sfKM?cluster=devnet",
+    "deployed_slot": 537189592,
+    "artifact_bytes": 108736,
+    "artifact_sha256": "faa7b9218307f08c248d4844e1858d41304d5bc221c4a025d84ee4bfc40bfbfa",
+    "compiler": "qora 0.1.0 (qora build --release, sbpfv3-solana-solana, platform-tools v1.57)"
+  }
+}
