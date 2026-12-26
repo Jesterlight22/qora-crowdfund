@@ -1,0 +1,17 @@
+# Throwaway devnet keypairs - never commit
+.keys/
+*.json.keypair
+id.json
+
+# Build artifacts
+build/
+.qora/
+target/
+
+# Node
+node_modules/
+
+# Local evidence from non-devnet runs
+evidence/local-*.json
+
+.env

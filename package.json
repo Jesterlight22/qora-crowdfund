@@ -1,0 +1,13 @@
+{
+  "name": "qora-crowdfund",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "All-or-nothing SOL crowdfunding program written in Qora for Solana devnet",
+  "scripts": {
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0"
+  }
+}

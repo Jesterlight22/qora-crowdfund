@@ -1,0 +1,168 @@
+// QoraCrowdfund - all-or-nothing SOL crowdfunding on Solana, written in Qora.
+//
+// A creator opens a campaign with a lamport goal and a slot deadline.
+// Contributors fund a campaign PDA; each contributor gets their own
+// contribution PDA so refunds are tracked per wallet. If the goal is met the
+// creator claims the pooled lamports exactly once. If the deadline passes
+// with the goal unmet, every contributor can pull their own refund. A
+// campaign with no contributions can be cancelled by its creator.
+//
+// All arithmetic is checked by the Qora runtime: overflow/underflow abort
+// the transaction instead of wrapping.
+program QoraCrowdfund {
+    enum CampaignStatus {
+        Open,
+        Claimed,
+        Cancelled
+    }
+    account Campaign {
+        creator: Address,
+        campaign_id: u64,
+        goal_lamports: u64,
+        deadline_slot: u64,
+        total_raised: u64,
+        contributor_count: u64,
+        status: CampaignStatus,
+        bump: u8
+    }
+    account Contribution {
+        campaign: Address,
+        contributor: Address,
+        amount: u64,
+        refunded: bool,
+        bump: u8
+    }
+    error CrowdfundError {
+        InvalidGoal,
+        InvalidDuration,
+        InvalidAmount,
+        CampaignNotOpen,
+        CampaignEnded,
+        GoalNotMet,
+        GoalAlreadyMet,
+        RefundNotAvailable,
+        AlreadyRefunded,
+        CampaignHasFunds,
+        TestFailed
+    }
+    event CampaignCreated {
+        campaign_id: u64,
+        goal_lamports: u64,
+        deadline_slot: u64
+    }
+    event Contributed {
+        amount: u64,
+        total_raised: u64
+    }
+    event FundsClaimed {
+        amount: u64
+    }
+    event Refunded {
+        amount: u64
+    }
+    event CampaignCancelled {
+        campaign_id: u64
+    }
+    function is_funded(total_raised: u64, goal_lamports: u64) -> bool {
+        return total_raised >= goal_lamports;
+    }
+    function test_is_funded() {
+        require(is_funded(10, 10), CrowdfundError::TestFailed);
+        require(is_funded(11, 10), CrowdfundError::TestFailed);
+        require(! is_funded(9, 10), CrowdfundError::TestFailed);
+    }
+    // 0: create_campaign - open a new campaign PDA for (creator, campaign_id).
+    instruction create_campaign(creator: Mut<Signer>, campaign: Init<PDA<Campaign>>[payer: creator, seeds:["campaign", creator.key, campaign_id], bump: campaign_bump], system: SystemProgram, campaign_id: u64, goal_lamports: u64, duration_slots: u64, campaign_bump: u8) {
+        require(goal_lamports > 0, CrowdfundError::InvalidGoal);
+        require(duration_slots > 0, CrowdfundError::InvalidDuration);
+        require(duration_slots <= 10000000, CrowdfundError::InvalidDuration);
+        campaign.creator = creator.key;
+        campaign.campaign_id = campaign_id;
+        campaign.goal_lamports = goal_lamports;
+        campaign.deadline_slot = slot() + duration_slots;
+        campaign.total_raised = 0;
+        campaign.contributor_count = 0;
+        campaign.status = CampaignStatus::Open;
+        campaign.bump = pda_bump(campaign);
+        emit CampaignCreated {
+            campaign_id: campaign_id,
+            goal_lamports: goal_lamports,
+            deadline_slot: campaign.deadline_slot
+        };
+    }
+    // 1: contribute - first contribution from a wallet; creates its
+    // contribution PDA and moves lamports into the campaign PDA.
+    instruction contribute(contributor: Mut<Signer>, campaign: Mut<PDA<Campaign>>[seeds:["campaign", creator, campaign_id], bump: campaign_bump], contribution: Init<PDA<Contribution>>[payer: contributor, seeds:["contribution", campaign.key, contributor.key], bump: contribution_bump], system: SystemProgram, creator: Address, campaign_id: u64, amount: u64, campaign_bump: u8, contribution_bump: u8) {
+        require(amount > 0, CrowdfundError::InvalidAmount);
+        require(campaign.status == CampaignStatus::Open, CrowdfundError::CampaignNotOpen);
+        require(slot() <= campaign.deadline_slot, CrowdfundError::CampaignEnded);
+        contribution.campaign = campaign.key;
+        contribution.contributor = contributor.key;
+        contribution.amount = amount;
+        contribution.refunded = false;
+        contribution.bump = pda_bump(contribution);
+        campaign.total_raised = campaign.total_raised + amount;
+        campaign.contributor_count = campaign.contributor_count + 1;
+        system_transfer(contributor, campaign, amount, system);
+        emit Contributed {
+            amount: amount,
+            total_raised: campaign.total_raised
+        };
+    }
+    // 2: top_up - additional contribution from a wallet that already has a
+    // contribution PDA for this campaign.
+    instruction top_up(contributor: Mut<Signer>, campaign: Mut<PDA<Campaign>>[seeds:["campaign", creator, campaign_id], bump: campaign_bump], contribution: Mut<PDA<Contribution>>[seeds:["contribution", campaign.key, contributor.key], bump: contribution_bump, has_one: contributor, has_one: campaign], system: SystemProgram, creator: Address, campaign_id: u64, amount: u64, campaign_bump: u8, contribution_bump: u8) {
+        require(amount > 0, CrowdfundError::InvalidAmount);
+        require(campaign.status == CampaignStatus::Open, CrowdfundError::CampaignNotOpen);
+        require(slot() <= campaign.deadline_slot, CrowdfundError::CampaignEnded);
+        require(! contribution.refunded, CrowdfundError::AlreadyRefunded);
+        contribution.amount = contribution.amount + amount;
+        campaign.total_raised = campaign.total_raised + amount;
+        system_transfer(contributor, campaign, amount, system);
+        emit Contributed {
+            amount: amount,
+            total_raised: campaign.total_raised
+        };
+    }
+    // 3: claim_funds - creator withdraws the pooled lamports once the goal
+    // is met. Status flips to Claimed first, so a second claim is rejected
+    // and refunds are no longer possible.
+    instruction claim_funds(creator: Mut<Signer>, campaign: Mut<PDA<Campaign>>[seeds:["campaign", creator.key, campaign_id], bump: campaign_bump, has_one: creator], campaign_id: u64, campaign_bump: u8) {
+        require(campaign.status == CampaignStatus::Open, CrowdfundError::CampaignNotOpen);
+        require(is_funded(campaign.total_raised, campaign.goal_lamports), CrowdfundError::GoalNotMet);
+        let payout: u64 = campaign.total_raised;
+        require(payout > 0, CrowdfundError::InvalidAmount);
+        campaign.status = CampaignStatus::Claimed;
+        transfer_lamports(campaign, creator, payout);
+        emit FundsClaimed {
+            amount: payout
+        };
+    }
+    // 4: refund - after the deadline, if the goal was not met, a contributor
+    // pulls back exactly what they put in. One refund per contribution.
+    instruction refund(contributor: Mut<Signer>, campaign: Mut<PDA<Campaign>>[seeds:["campaign", creator, campaign_id], bump: campaign_bump], contribution: Mut<PDA<Contribution>>[seeds:["contribution", campaign.key, contributor.key], bump: contribution_bump, has_one: contributor, has_one: campaign], creator: Address, campaign_id: u64, campaign_bump: u8, contribution_bump: u8) {
+        require(campaign.status == CampaignStatus::Open, CrowdfundError::CampaignNotOpen);
+        require(slot() > campaign.deadline_slot, CrowdfundError::RefundNotAvailable);
+        require(! is_funded(campaign.total_raised, campaign.goal_lamports), CrowdfundError::GoalAlreadyMet);
+        require(! contribution.refunded, CrowdfundError::AlreadyRefunded);
+        let amount: u64 = contribution.amount;
+        require(amount > 0, CrowdfundError::InvalidAmount);
+        contribution.refunded = true;
+        campaign.total_raised = campaign.total_raised - amount;
+        transfer_lamports(campaign, contributor, amount);
+        emit Refunded {
+            amount: amount
+        };
+    }
+    // 5: cancel_campaign - creator cancels a campaign that never received
+    // any contribution.
+    instruction cancel_campaign(creator: Mut<Signer>, campaign: Mut<PDA<Campaign>>[seeds:["campaign", creator.key, campaign_id], bump: campaign_bump, has_one: creator], campaign_id: u64, campaign_bump: u8) {
+        require(campaign.status == CampaignStatus::Open, CrowdfundError::CampaignNotOpen);
+        require(campaign.total_raised == 0, CrowdfundError::CampaignHasFunds);
+        require(campaign.contributor_count == 0, CrowdfundError::CampaignHasFunds);
+        campaign.status = CampaignStatus::Cancelled;
+        emit CampaignCancelled {
+            campaign_id: campaign_id
+        };
+    }
+}
